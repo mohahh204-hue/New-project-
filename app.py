@@ -1,22 +1,10 @@
 from flask import Flask, jsonify, render_template, request
 
 from project_ai.data import JsonRepository
-from project_ai.models import BaseAssessor, Building, Upgrade
+from project_ai.recommender import recommendations
 
 app = Flask(__name__)
 repository = JsonRepository()
-assessor = BaseAssessor()
-
-BUILDINGS = [
-    Building("مولد دخل", 500, 8, 1),
-    Building("مخزن دفاعي", 1200, 3, 2),
-    Building("حصن متقدم", 2500, 5, 3),
-]
-UPGRADES = [
-    Upgrade("ترقية المولد", 700, 1),
-    Upgrade("ترقية القاعدة", 1800, 2),
-    Upgrade("درع متقدم", 3000, 3),
-]
 
 
 @app.get("/")
@@ -27,25 +15,22 @@ def dashboard():
 @app.get("/api/state")
 def get_state():
     state = repository.load()
-    balance = int(state.get("balance", 0))
-    return jsonify({
-        **state,
-        "buildings": assessor.recommend_buildings(balance, BUILDINGS),
-        "upgrades": assessor.recommend_upgrades(balance, UPGRADES),
-    })
+    return jsonify({**state, "recommendations": recommendations(state)})
 
 
-@app.post("/api/state")
+@app.put("/api/state")
 def update_state():
-    body = request.get_json(silent=True) or {}
-    state = {
-        "balance": max(0, int(body.get("balance", 0))),
-        "income": max(0, int(body.get("income", 0))),
-        "missiles": max(0, int(body.get("missiles", 0))),
-    }
+    body = request.get_json(silent=True)
+    if not isinstance(body, dict):
+        return jsonify({"error": "أرسل بيانات JSON صحيحة."}), 400
+    try:
+        state = repository.validate_and_merge(body)
+    except (TypeError, ValueError) as exc:
+        return jsonify({"error": str(exc)}), 400
     repository.save(state)
-    return jsonify({"ok": True, **state})
+    return jsonify({**state, "recommendations": recommendations(state)})
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    # Local-only by default: no game connection or remote control.
+    app.run(host="127.0.0.1", port=5000, debug=False)
