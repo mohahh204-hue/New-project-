@@ -32,5 +32,5 @@ def update_state():
 
 
 if __name__ == "__main__":
-    # Local-only by default: no game connection or remote control.
+    # Standalone local prototype, not an in-game overlay or integration.
     app.run(host="127.0.0.1", port=5000, debug=False)

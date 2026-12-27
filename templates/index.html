@@ -4,53 +4,53 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101827">
-  <title>Project AI | لوحة التخطيط</title>
+  <title>Project AI | نموذج لوحة مستقل</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand-mark">AI</div>
-      <div><p class="eyebrow">مساعد تخطيط غير آلي</p><h1>Project AI</h1></div>
-      <span class="safe-pill"><i></i> إدخال يدوي</span>
-    </header>
-
-    <section class="intro card">
-      <div><p class="eyebrow">لوحة Project Intercept</p><h2>خطتك، تحت سيطرتك.</h2>
-      <p class="muted">أدخل أرقامك يدويًا لتحصل على اقتراحات شراء وترقية. لا يتصل التطبيق باللعبة ولا ينفذ أي إجراء فيها.</p></div>
-      <div class="intro-icon" aria-hidden="true">⌁</div>
-    </section>
-
-    <section class="stats-grid" aria-label="ملخص القاعدة">
-      <article class="stat-card card"><span class="stat-label">الرصيد</span><strong id="balanceView">—</strong><small>عملة داخل اللعبة</small></article>
-      <article class="stat-card card"><span class="stat-label">الدخل</span><strong id="incomeView">—</strong><small>لكل دقيقة</small></article>
-      <article class="stat-card card"><span class="stat-label">الصواريخ الدفاعية</span><strong id="missileView">—</strong><small id="targetView">—</small></article>
-    </section>
-
-    <div class="content-grid">
-      <section class="card form-card">
-        <div class="section-heading"><div><p class="eyebrow">تحديث يدوي</p><h2>بيانات القاعدة</h2></div><span class="section-icon">✎</span></div>
-        <form id="stateForm">
-          <label>الرصيد الحالي<input name="balance" type="number" min="0" step="1" inputmode="numeric" required></label>
-          <label>الدخل في الدقيقة<input name="income_per_minute" type="number" min="0" step="1" inputmode="numeric" required></label>
-          <div class="two-fields">
-            <label>عدد الصواريخ<input name="missile_count" type="number" min="0" step="1" inputmode="numeric" required></label>
-            <label>العدد المستهدف<input name="missile_target" type="number" min="0" step="1" inputmode="numeric" required></label>
-          </div>
-          <label>سعر الصاروخ الواحد<input name="missile_price" type="number" min="0" step="1" inputmode="numeric" required></label>
-          <button type="submit" class="primary-button">حفظ وتحديث التوصيات <span>←</span></button>
-          <p id="status" class="status" role="status" aria-live="polite"></p>
-        </form>
-      </section>
-
-      <section class="card recommendations-card">
-        <div class="section-heading"><div><p class="eyebrow">مبنية على بياناتك</p><h2>اقتراحات الشراء</h2></div><span class="count-badge" id="recommendationCount">0</span></div>
-        <div id="recommendations" class="recommendation-list"><div class="empty-state">جارٍ تحميل الاقتراحات…</div></div>
-        <p class="fine-print">الأسعار والمباني الافتراضية أمثلة توضيحية وليست بيانات رسمية للعبة. تحقق منها وعدّلها قبل اتخاذ قرارك.</p>
-      </section>
-    </div>
-    <footer>Project AI <span>•</span> أداة مساعدة مستقلة — لا تجمع أموالًا ولا تشتري ولا تعمل بنظام AFK.</footer>
+  <main class="prototype-shell">
+    <div class="prototype-note"><span class="status-dot"></span><div><strong>نموذج مستقل للواجهة</strong><small>لا يعمل داخل Roblox ولا يتصل بـ Project Intercept.</small></div></div>
+    <h1>Project AI</h1>
+    <p>افتح الزر العائم لتجربة لوحة التخطيط. أدخل معلوماتك يدويًا؛ لا توجد بيانات لعبة مضمّنة أو اتصال رسمي متاح في هذا النموذج.</p>
   </main>
+
+  <button id="floatButton" class="float-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="dashboardDialog">
+    <span class="float-mark">AI</span><span>Project AI</span><span class="drag-hint" aria-hidden="true">⠿</span>
+  </button>
+
+  <div id="dialogBackdrop" class="dialog-backdrop" hidden>
+    <section id="dashboardDialog" class="dashboard" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1">
+      <header class="dash-header"><div class="dash-brand"><div class="brand-mark">AI</div><div><small>مساعد تخطيط مستقل</small><h2 id="dialogTitle">Project AI</h2></div></div><button id="closeButton" class="icon-button" type="button" aria-label="إغلاق اللوحة">✕</button></header>
+      <div class="integration-notice">إدخال يدوي فقط — لا يوجد تكامل رسمي مع اللعبة أو تنفيذ مشتريات.</div>
+      <nav class="tabs" aria-label="أقسام لوحة التحكم">
+        <button class="tab active" data-view="overview" type="button">نظرة عامة</button>
+        <button class="tab" data-view="buildings" type="button">المباني</button>
+        <button class="tab" data-view="defense" type="button">الدفاعات</button>
+        <button class="tab" data-view="upgrades" type="button">الترقيات</button>
+        <button class="tab" data-view="advice" type="button">التوصيات</button>
+        <button class="tab" data-view="settings" type="button">الإعدادات</button>
+      </nav>
+      <div class="dash-body">
+        <section class="view active" data-panel="overview">
+          <div class="view-heading"><div><small>متابعة يدوية</small><h3>ملخص القاعدة</h3></div><span class="live-tag"><i></i> بياناتك</span></div>
+          <div class="metric-grid"><article class="metric"><span>الرصيد</span><strong id="balanceView">0</strong><small>عملة — أدخلها يدويًا</small></article><article class="metric"><span>الدخل</span><strong id="incomeView">0</strong><small>لكل دقيقة — يدوي</small></article><article class="metric"><span>الصواريخ</span><strong id="missileView">0 / 0</strong><small>الحالي / الهدف</small></article></div>
+          <form id="stateForm" class="data-form">
+            <label>الرصيد الحالي<input name="balance" type="number" min="0" step="1" inputmode="numeric" required></label>
+            <label>الدخل في الدقيقة<input name="income_per_minute" type="number" min="0" step="1" inputmode="numeric" required></label>
+            <div class="form-row"><label>عدد الصواريخ<input name="missile_count" type="number" min="0" step="1" inputmode="numeric" required></label><label>العدد المستهدف<input name="missile_target" type="number" min="0" step="1" inputmode="numeric" required></label></div>
+            <label>سعر الصاروخ (للتوصية)<input name="missile_price" type="number" min="0" step="1" inputmode="numeric" required></label>
+            <button class="primary-button" type="submit">حفظ البيانات <span>←</span></button><p id="status" class="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="view" data-panel="buildings"><div class="view-heading"><div><small>قائمة من إدخالك</small><h3>إدارة المباني</h3></div></div><p class="section-help">أضف الأسعار والأولويات بنفسك؛ لن نعرض أمثلة على أنها بيانات اللعبة.</p><div id="buildingList" class="item-list"></div><form id="buildingForm" class="add-form"><input name="name" placeholder="اسم المبنى" maxlength="80" required><input name="price" type="number" min="0" placeholder="السعر" required><input name="income_per_minute" type="number" min="0" placeholder="دخل/دقيقة" required><input name="priority" type="number" min="0" placeholder="الأولوية (الأقل أولاً)" required><button class="primary-button" type="submit">إضافة مبنى</button></form></section>
+        <section class="view" data-panel="defense"><div class="view-heading"><div><small>بيانات يدوية</small><h3>الدفاعات</h3></div></div><p class="section-help">عدد الصواريخ والهدف وسعر الوحدة تُحفظ محليًا لأغراض العرض والتوصية فقط.</p><div class="defense-summary"><span>الحالي <strong id="defenseCurrent">0</strong></span><span>الهدف <strong id="defenseTarget">0</strong></span><span>المتبقي <strong id="defenseRemaining">0</strong></span></div><button class="secondary-button" data-jump="overview" type="button">تعديل أرقام الدفاعات</button></section>
+        <section class="view" data-panel="upgrades"><div class="view-heading"><div><small>قائمة من إدخالك</small><h3>تطوير القاعدة</h3></div></div><p class="section-help">أدخل الترقيات وتكاليفها وأولوياتها. تحقّق من التفاصيل داخل اللعبة بنفسك.</p><div id="upgradeList" class="item-list"></div><form id="upgradeForm" class="add-form"><input name="name" placeholder="اسم الترقية" maxlength="80" required><input name="price" type="number" min="0" placeholder="التكلفة" required><input name="priority" type="number" min="0" placeholder="الأولوية (الأقل أولاً)" required><button class="primary-button" type="submit">إضافة ترقية</button></form></section>
+        <section class="view" data-panel="advice"><div class="view-heading"><div><small>مبنية على معلوماتك المدخلة</small><h3>التوصيات الذكية</h3></div></div><div id="recommendations" class="recommendation-list"><div class="empty-state">أدخل بياناتك وأضف المباني أو الترقيات لعرض اقتراحات.</div></div><p class="section-help">التوصية لا تنفذ شراءً. راجع الأسعار والمتطلبات داخل اللعبة قبل أي قرار.</p></section>
+        <section class="view" data-panel="settings"><div class="view-heading"><div><small>تفضيلات النموذج</small><h3>الإعدادات</h3></div></div><div class="setting-card"><strong>مكان الزر العائم</strong><p>اسحبه إلى المكان الذي تريده، أو اختر زاوية.</p><div class="position-grid"><button data-position="bottom-right" type="button">أسفل اليمين</button><button data-position="bottom-left" type="button">أسفل اليسار</button><button data-position="top-right" type="button">أعلى اليمين</button><button data-position="top-left" type="button">أعلى اليسار</button></div></div><div class="setting-card"><strong>إغلاق اللوحة</strong><p>تُحفظ البيانات على هذا الخادم المحلي؛ موضع الزر محفوظ في هذا المتصفح.</p><button id="settingsClose" class="secondary-button" type="button">إغلاق لوحة Project AI</button></div></section>
+      </div>
+      <footer class="dash-footer">نموذج مستقل • لا يغيّر واجهة Roblox ولا يتحكم باللعبة</footer>
+    </section>
+  </div>
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </body>
 </html>
